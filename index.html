@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de la Realidad Aumentada y Virtual</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --dark-bg: #0f172a;
+            --light-bg: #1e293b;
+            --text-light: #f1f5f9;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-tech: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        /* Header Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-tech);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+        
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,255,255,0.5), 0 0 30px rgba(99,102,241,0.5); }
+            to { text-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 40px rgba(99,102,241,0.8); }
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        /* Section Styles */
+        .content-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: var(--gradient-tech);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .era-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .era-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(99,102,241,0.4);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .era-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-tech);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(99,102,241,0.5);
+        }
+        
+        .era-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .era-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .era-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+        
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding: 50px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-tech);
+            box-shadow: 0 0 20px rgba(99,102,241,0.5);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-start;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-end;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(99,102,241,0.5);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            border: 4px solid var(--dark-bg);
+            box-shadow: 0 0 20px rgba(6,182,212,0.8);
+            z-index: 10;
+        }
+        
+        .timeline-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        
+        .timeline-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+        
+        /* Applications Section */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .app-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-tech);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .app-card:hover::before {
+            opacity: 0.1;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 20px 50px rgba(99,102,241,0.4);
+        }
+        
+        .app-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-tech);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .app-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .app-description {
+            font-size: 1rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Responsive Timeline */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                justify-content: flex-end !important;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 80px);
+            }
+            
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--light-bg);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 3px solid var(--primary-color);
+        }
+        
+        .footer-text {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(99,102,241,0.2) 0%, rgba(139,92,246,0.2) 100%);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .highlight-box strong {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title" data-aos="fade-up">
+                <i class="fas fa-vr-cardboard"></i> RA & RV
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Un Viaje a Través de la Historia de la Realidad Aumentada y Virtual
+            </p>
+            <p data-aos="fade-up" data-aos-delay="400" style="font-size: 1.2rem; font-weight: 300;">
+                Desde los pioneros visionarios hasta la revolución tecnológica actual
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down fa-2x"></i>
+        </div>
+    </section>
+    
+    <!-- Origins Section (1950-1960) -->
+    <section class="content-section" style="background: var(--dark-bg);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-history"></i> Los Orígenes (1950-1960)
+            </h2>
+            
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <div class="era-year">1957</div>
+                        <h3 class="era-subtitle">Morton Heilig - El Sensorama</h3>
+                        <p class="era-description">
+                            Morton Heilig, un cinematógrafo visionario, inventó el <strong>Sensorama</strong>, 
+                            considerado uno de los primeros intentos de crear una experiencia de realidad virtual. 
+                            Este dispositivo revolucionario combinaba imágenes 3D estereoscópicas, sonido estéreo, 
+                            vibraciones, viento y aromas para crear una experiencia inmersiva multisensorial.
+                        </p>
+                        <div class="highlight-box mt-3">
+                            <strong>Innovación clave:</strong> Primera máquina de experiencia multisensorial que anticipó 
+                            el concepto moderno de inmersión virtual.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-glasses"></i>
+                        </div>
+                        <div class="era-year">1968</div>
+                        <h3 class="era-subtitle">Ivan Sutherland - "The Sword of Damocles"</h3>
+                        <p class="era-description">
+                            Ivan Sutherland, profesor del MIT y Harvard, creó el primer sistema de visualización 
+                            montado en la cabeza (HMD). Apodado <strong>"The Sword of Damocles"</strong> debido a su 
+                            gran tamaño y su suspensión desde el techo, este dispositivo mostraba gráficos 
+                            generados por computadora y rastreaba la posición de la cabeza del usuario.
+                        </p>
+                        <div class="highlight-box mt-3">
+                            <strong>Legado:</strong> Sentó las bases arquitectónicas de todos los sistemas modernos 
+                            de realidad virtual y aumentada.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Development Section (1970-1980) -->
+    <section class="content-section" style="background: linear-gradient(180deg, var(--dark-bg) 0%, var(--light-bg) 100%);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-cogs"></i> Desarrollo del Concepto (1970-1980)
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-12" data-aos="zoom-in">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-hand-paper"></i>
+                        </div>
+                        <div class="era-year">1977-1989</div>
+                        <h3 class="era-subtitle">El Guante de Datos y las Primeras Aplicaciones</h3>
+                        <p class="era-description">
+                            Durante las décadas de 1970 y 1980, se desarrollaron tecnologías cruciales que permitirían 
+                            la interacción con entornos virtuales. El <strong>Guante de Datos</strong>, creado inicialmente 
+                            en la Universidad de Illinois y posteriormente comercializado por VPL Research, permitía a los 
+                            usuarios interactuar con objetos virtuales mediante gestos de las manos.
+                        </p>
+                        <p class="era-description mt-3">
+                            Las primeras aplicaciones exploratorias se desarrollaron en instituciones académicas y 
+                            laboratorios militares, estableciendo las bases teóricas y prácticas para futuras innovaciones. 
+                            La NASA comenzó a experimentar con tecnologías de RV para entrenamiento de astronautas.
+                        </p>
+                        <div class="highlight-box mt-3">
+                            <strong>Hitos importantes:</strong>
+                            <ul class="mt-2" style="text-align: left;">
+                                <li>1977: Aspen Movie Map del MIT - primer sistema de navegación virtual</li>
+                                <li>1982: VCASS (Visually Coupled Airborne Systems Simulator) de la Fuerza Aérea de EE.UU.</li>
+                                <li>1985: VPL Research funda el primer laboratorio comercial de RV</li>
+                                <li>1989: Jaron Lanier populariza el término "Realidad Virtual"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- AR Term Coined Section (1992) -->
+    <section class="content-section" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-lightbulb"></i> Acuñación del Término "Realidad Aumentada" (1992)
+            </h2>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10" data-aos="flip-up">
+                    <div class="era-card" style="border: 3px solid var(--accent-color);">
+                        <div class="era-icon" style="width: 100px; height: 100px; font-size: 2.5rem; margin: 0 auto 2rem;">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="era-year" style="text-align: center;">1992</div>
+                        <h3 class="era-subtitle" style="text-align: center; font-size: 2rem;">
+                            Tom Caudell y David Mizell en Boeing
+                        </h3>
+                        <p class="era-description" style="font-size: 1.2rem; text-align: center;">
+                            Los investigadores <strong>Tom Caudell</strong> y <strong>David Mizell</strong>, trabajando 
+                            en la división de Boeing, acuñaron oficialmente el término <strong>"Realidad Aumentada" 
+                            (Augmented Reality)</strong> mientras desarrollaban un sistema para ayudar a los trabajadores 
+                            en el ensamblaje de arneses de cables de aviones.
+                        </p>
+                        <div class="highlight-box mt-4" style="text-align: left; font-size: 1.1rem;">
+                            <strong>El Sistema de Boeing:</strong>
+                            <p class="mt-2">
+                                El sistema proyectaba plantillas digitales y diagramas de cableado directamente sobre 
+                                tableros de madera, permitiendo a los trabajadores ver exactamente dónde colocar cada 
+                                cable. Esto eliminaba la necesidad de diagramas impresos complejos y reducía errores significativamente.
+                            </p>
+                            <p class="mt-2">
+                                <strong>Impacto:</strong> Este momento marcó el nacimiento formal de la Realidad Aumentada 
+                                como campo distinto de la Realidad Virtual, estableciendo el concepto de superponer 
+                                información digital sobre el mundo real.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Commercial Growth Section (1990s) -->
+    <section class="content-section" style="background: linear-gradient(180deg, var(--light-bg) 0%, var(--dark-bg) 100%);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-chart-line"></i> Crecimiento Comercial (1990s)
+            </h2>
+            
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="era-year">1995</div>
+                        <h3 class="era-subtitle">Nintendo Virtual Boy</h3>
+                        <p class="era-description">
+                            Nintendo lanzó el <strong>Virtual Boy</strong>, la primera consola de videojuegos comercial 
+                            con capacidad de mostrar gráficos "3D" estereoscópicos. Aunque fue un fracaso comercial 
+                            debido a limitaciones técnicas (solo mostraba imágenes en rojo y negro) y ergonómicas, 
+                            representó el primer intento masivo de llevar la RV al mercado de consumo.
+                        </p>
+                        <div class="highlight-box mt-3">
+                            <strong>Lección aprendida:</strong> Aunque no tuvo éxito, demostró el interés del público 
+                            en experiencias inmersivas y las lecciones de diseño que guiarían futuros dispositivos.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="era-year">1990-1999</div>
+                        <h3 class="era-subtitle">Primeras Exploraciones Comerciales</h3>
+                        <p class="era-description">
+                            La década de 1990 vio numerosos intentos de comercializar la tecnología RV y RA:
+                        </p>
+                        <ul class="era-description mt-3" style="text-align: left;">
+                            <li><strong>CAVE (1992):</strong> Sistema de proyección inmersiva de la Universidad de Illinois</li>
+                            <li><strong>SEGA VR (1993):</strong> Headset de RV para arcade (nunca lanzado completamente)</li>
+                            <li><strong>Virtuality Group:</strong> Máquinas arcade de RV en centros comerciales</li>
+                            <li><strong>QuickTime VR (1994):</strong> Apple introduce panoramas interactivos</li>
+                            <li><strong>ARToolKit (1999):</strong> Primera biblioteca de software de RA de código abierto</li>
+                        </ul>
+                        <div class="highlight-box mt-3">
+                            <strong>Resultado:</strong> Aunque la tecnología aún no estaba madura, se establecieron 
+                            las fundaciones comerciales y se generó interés público en el potencial de RA/RV.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Modern Era Section (2000s-Present) -->
+    <section class="content-section" style="background: var(--dark-bg);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-mobile-alt"></i> Era Moderna (2000s-Presente)
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="era-year">2008-2009</div>
+                        <h3 class="era-subtitle">Aplicaciones Móviles de RA</h3>
+                        <p class="era-description">
+                            <strong>Wikitude (2009)</strong> y <strong>Layar (2008)</strong> revolucionaron la RA al 
+                            llevarla a smartphones. Estas aplicaciones utilizaban la cámara, GPS y brújula para superponer 
+                            información contextual sobre el mundo real en tiempo real.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                        <div class="era-year">2012-2016</div>
+                        <h3 class="era-subtitle">Oculus Rift y HTC Vive</h3>
+                        <p class="era-description">
+                            <strong>Oculus Rift</strong> (adquirido por Facebook en 2014) y <strong>HTC Vive</strong> (2016) 
+                            marcaron el renacimiento de la RV con tracking de alta precisión, pantallas mejoradas y 
+                            experiencias inmersivas de nivel consumidor.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="era-year">2013</div>
+                        <h3 class="era-subtitle">Google Glass</h3>
+                        <p class="era-description">
+                            <strong>Google Glass</strong> introdujo el concepto de gafas inteligentes con RA, aunque 
+                            la versión consumer tuvo vida corta. La versión Enterprise Edition continúa usándose en 
+                            aplicaciones industriales y médicas.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="era-year">2016</div>
+                        <h3 class="era-subtitle">Microsoft HoloLens</h3>
+                        <p class="era-description">
+                            <strong>Microsoft HoloLens</strong> llevó la realidad mixta a un nuevo nivel con hologramas 
+                            3D interactivos, mapeo espacial avanzado y capacidades de computación autónoma sin necesidad 
+                            de conexión a PC.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <div class="era-year">2016</div>
+                        <h3 class="era-subtitle">Pokémon GO</h3>
+                        <p class="era-description">
+                            <strong>Pokémon GO</strong> demostró el potencial masivo de la RA, alcanzando más de 
+                            500 millones de descargas y popularizando la tecnología de RA basada en ubicación entre 
+                            el público general.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="era-card">
+                        <div class="era-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <div class="era-year">2020-2024</div>
+                        <h3 class="era-subtitle">Nueva Generación</h3>
+                        <p class="era-description">
+                            <strong>Meta Quest 3, Apple Vision Pro, PlayStation VR2</strong> y otras plataformas 
+                            llevan la RV/RA a nuevas alturas con resoluciones 4K+, eye-tracking, hand-tracking y 
+                            experiencias de realidad mixta de alta calidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Timeline Section -->
+    <section class="content-section" style="background: linear-gradient(180deg, var(--dark-bg) 0%, var(--light-bg) 100%);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-timeline"></i> Línea de Tiempo: Hitos Clave
+            </h2>
+            
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1957</div>
+                        <div class="timeline-title">Sensorama de Morton Heilig</div>
+                        <p class="timeline-description">Primera experiencia multisensorial inmersiva</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1968</div>
+                        <div class="timeline-title">The Sword of Damocles</div>
+                        <p class="timeline-description">Primer HMD por Ivan Sutherland</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1977</div>
+                        <div class="timeline-title">Aspen Movie Map</div>
+                        <p class="timeline-description">Primer sistema de navegación virtual interactiva</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1989</div>
+                        <div class="timeline-title">Término "Realidad Virtual"</div>
+                        <p class="timeline-description">Jaron Lanier populariza el término</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1992</div>
+                        <div class="timeline-title">Nacimiento de "Realidad Aumentada"</div>
+                        <p class="timeline-description">Tom Caudell y David Mizell en Boeing acuñan el término</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1995</div>
+                        <div class="timeline-title">Nintendo Virtual Boy</div>
+                        <p class="timeline-description">Primera consola comercial de RV</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2008</div>
+                        <div class="timeline-title">Layar - RA Móvil</div>
+                        <p class="timeline-description">Primera aplicación de RA para smartphones</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2012</div>
+                        <div class="timeline-title">Oculus Rift Kickstarter</div>
+                        <p class="timeline-description">Renacimiento moderno de la RV</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-title">Pokémon GO & HoloLens</div>
+                        <p class="timeline-description">RA masiva y realidad mixta avanzada</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023-2024</div>
+                        <div class="timeline-title">Apple Vision Pro & Meta Quest 3</div>
+                        <p class="timeline-description">Nueva generación de computación espacial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Applications Section -->
+    <section class="content-section" style="background: var(--dark-bg);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                <i class="fas fa-rocket"></i> Aplicaciones Actuales en Diferentes Industrias
+            </h2>
+            
+            <div class="app-grid">
+                <div class="app-card" data-aos="flip-left">
+                    <div class="app-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="app-title">Educación</h3>
+                    <p class="app-description">
+                        Lecciones inmersivas, simulaciones científicas, recorridos virtuales por museos y sitios históricos, 
+                        anatomía 3D interactiva, y aprendizaje de idiomas contextual.
+                    </p>
+                </div>
+                
+                <div class="app-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="app-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="app-title">Medicina</h3>
+                    <p class="app-description">
+                        Cirugías asistidas por RA, entrenamiento quirúrgico en RV, visualización de imágenes médicas en 3D, 
+                        terapia de rehabilitación, y tratamiento de fobias y TEPT.
+                    </p>
+                </div>
+                
+                <div class="app-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="app-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="app-title">Entretenimiento</h3>
+                    <p class="app-description">
+                        Videojuegos inmersivos, experiencias cinematográficas 360°, conciertos virtuales, 
+                        parques temáticos de RV, y streaming de deportes con estadísticas en RA.
+                    </p>
+                </div>
+                
+                <div class="app-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="app-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3 class="app-title">Industria</h3>
+                    <p class="app-description">
+                        Mantenimiento asistido por RA, diseño y prototipado 3D, entrenamiento de seguridad en RV, 
+                        control de calidad aumentado, y gemelos digitales de fábricas.
+                    </p>
+                </div>
+                
+                <div class="app-card" data-aos="flip-left" data-aos-delay="400">
+                    <div class="app-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="app-title">Comercio</h3>
+                    <p class="app-description">
+                        Pruebas virtuales de productos, visualización de muebles en espacios reales, probadores virtuales 
+                        de ropa y maquillaje, showrooms virtuales, y experiencias de compra inmersivas.
+                    </p>
+                </div>
+                
+                <div class="app-card" data-aos="flip-left" data-aos-delay="500">
+                    <div class="app-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="app-title">Arquitectura</h3>
+                    <p class="app-description">
+                        Recorridos virtuales por edificios no construidos, visualización de proyectos en el sitio real, 
+                        diseño colaborativo en RV, y planificación urbana inmersiva.
+                    </p>
+                </div>
+                
+                <div class="app-card" data-aos="flip-left" data-aos-delay="600">
+                    <div class="app-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="app-title">Colaboración</h3>
+                    <p class="app-description">
+                        Reuniones virtuales inmersivas, espacios de trabajo compartidos en RV, presentaciones interactivas 
+                        en RA, y colaboración remota mejorada con avatares.
+                    </p>
+                </div>
+                
+                <div class="app-card" data-aos="flip-left" data-aos-delay="700">
+                    <div class="app-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3 class="app-title">Turismo</h3>
+                    <p class="app-description">
+                        Guías turísticas aumentadas, reconstrucciones históricas en RA, previsualizaciones de destinos 
+                        en RV, traducción en tiempo real, y experiencias culturales inmersivas.
+                    </p>
+                </div>
+                
+                <div class="app-card" data-aos="flip-left" data-aos-delay="800">
+                    <div class="app-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 class="app-title">Automoción</h3>
+                    <p class="app-description">
+                        HUD (Head-Up Display) de navegación, asistentes de conducción en RA, configuradores de vehículos 
+                        en RV, entrenamiento de mecánicos, y pruebas de manejo virtuales.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text" data-aos="fade-up">
+                <i class="fas fa-vr-cardboard"></i> 
+                La Realidad Aumentada y Virtual continúan evolucionando, transformando la forma en que 
+                interactuamos con la información y el mundo que nos rodea.
+            </p>
+            <p class="footer-text mt-3" data-aos="fade-up" data-aos-delay="200">
+                <strong>El futuro ya está aquí.</strong> <i class="fas fa-rocket"></i>
+            </p>
+            <p class="mt-4" style="color: #64748b;">
+                © 2024 | Historia de RA & RV | Diseñado con <i class="fas fa-heart" style="color: #f5576c;"></i>
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
+                heroContent.style.opacity = 1 - scrolled / 600;
+            }
+        });
+        
+        // Add intersection observer for fade-in effects
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.era-card, .app-card, .timeline-content').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
